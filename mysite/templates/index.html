@@ -1,0 +1,26 @@
+{{ layout "./layouts/main.html" }}
+
+{{ block "content" }}
+    <main class="max-w-5xl mx-auto py-16 px-6">
+        <header class="mb-12 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Lean SSG</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                This project demonstrates the <code class="bg-gray-200 px-1 py-0.5 rounded text-sm text-gray-800 font-mono">include</code> directive's recursive nature.
+                The cards below are components that internally include button components.
+            </p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-8">
+            {{ include "./components/card.html" title="Recursive Composition" description="This card component is defined in components/card.html. It parses its own tokens and encounters an include directive for the button component." }}
+
+            {{ include "./components/card.html" title="Atomic Design" description="By breaking interfaces into small atoms (buttons) and molecules (cards), you can build consistent organisms (pages) with ease." }}
+        </section>
+
+        <section class="mt-16 text-center border-t border-gray-200 pt-8">
+            <p class="mb-6 text-sm text-gray-500 font-medium uppercase tracking-wide">Standalone Component Usage</p>
+            {{ include "./components/button.html" label="I am a standalone button" }}
+        </section>
+    </main>
+{{ endblock }}
+
+{{ endlayout }}
